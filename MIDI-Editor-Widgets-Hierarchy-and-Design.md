@@ -1,0 +1,7 @@
+So things got a little messy but there was an original idea and some limitations to work around with.
+
+EUW Piano Roll is the BP for the 'Editor Widget' that can be invoked via the editor, but for some reason it cannot be parented to CPP widges or at least I didn't figure out how, but this is OK because we use the editor widget BP to manage the main 'unDAW sequencer window' and it's nice that we can modify it in UMG Editor but this does mean that the internal widgets need to be given references to each other, something I tried to simplify via the use of dispatchers and delegates.
+
+MidiEditorBase is the CPP base class of the EDITOR ONLY editor widget, it wraps the native slate SPianoRollGraph which is intended not to have any Editor Only functions so that it could also be displayed in game. SpianoRollGraph by itself should only 'monitor' and be the reciepient of outside data (such as cursor tick updates), the tick event of the native slate widget is not a reliable place to do anything other than events related to UI interactions with teh widget (such as computing the note we're hovering on, or the grid tick we should be snapped to).
+
+The rest of the editor widgets basically expect a reference to MidiEditorBase which can be provided as a constructor value thus ensuring Designer preview looks okay. 
